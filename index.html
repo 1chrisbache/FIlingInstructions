@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>US Business Incorporation Guide</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Epilogue:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root {
+  --page: #F4F7F4;
+  --ink: #1A2820;
+  --ink-muted: #617A72;
+  --surface: #E8EDE6;
+  --surface-2: #DDE4D9;
+  --rule: #C2CBBE;
+  --accent: #1A6652;
+  --accent-hover: #14503F;
+  --accent-bg: #E6F2EE;
+  --fee-bg: #FFF9EC;
+  --fee-border: #E0C97A;
+  --warn-bg: #FFF4E6;
+  --warn-border: #F0A030;
+  --warn-text: #7A4800;
+  --tab-active-bg: #1A6652;
+  --tab-active-text: #fff;
+  --step-num: #1A6652;
+  --link: #1A6652;
+  --radius: 6px;
+  --sidebar-w: 230px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --page: #141D1A;
+    --ink: #DFE9E3;
+    --ink-muted: #8BA49C;
+    --surface: #1C2825;
+    --surface-2: #223530;
+    --rule: #2A3C35;
+    --accent: #3A9E82;
+    --accent-hover: #50B898;
+    --accent-bg: #1A2E28;
+    --fee-bg: #221E0E;
+    --fee-border: #665830;
+    --warn-bg: #241800;
+    --warn-border: #885500;
+    --warn-text: #FFBB66;
+    --tab-active-bg: #3A9E82;
+    --tab-active-text: #0D1A16;
+    --step-num: #3A9E82;
+    --link: #4DB898;
+  }
+}
+:root[data-theme="dark"] {
+  --page: #141D1A;
+  --ink: #DFE9E3;
+  --ink-muted: #8BA49C;
+  --surface: #1C2825;
+  --surface-2: #223530;
+  --rule: #2A3C35;
+  --accent: #3A9E82;
+  --accent-hover: #50B898;
+  --accent-bg: #1A2E28;
+  --fee-bg: #221E0E;
+  --fee-border: #665830;
+  --warn-bg: #241800;
+  --warn-border: #885500;
+  --warn-text: #FFBB66;
+  --tab-active-bg: #3A9E82;
+  --tab-active-text: #0D1A16;
+  --step-num: #3A9E82;
+  --link: #4DB898;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--page);
+  color: var(--ink);
+  font-family: 'Epilogue', system-ui, sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  display: flex;
+  min-height: 100vh;
+}
+
+/* ── Sidebar ── */
+.sidebar {
+  width: var(--sidebar-w);
+  flex-shrink: 0;
+  position: fixed;
+  top: 0; left: 0; bottom: 0;
+  background: var(--surface);
+  border-right: 1px solid var(--rule);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  z-index: 100;
+}
+.sidebar-head {
+  padding: 20px 16px 14px;
+  border-bottom: 1px solid var(--rule);
+}
+.sidebar-title {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.15rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--ink);
+  margin-bottom: 10px;
+}
+.sidebar-subtitle {
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+.search-wrap {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--rule);
+}
+.search-input {
+  width: 100%;
+  padding: 7px 10px;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  background: var(--page);
+  color: var(--ink);
+  font-family: 'Epilogue', sans-serif;
+  font-size: 0.82rem;
+  outline: none;
+  transition: border-color 0.15s;
+}
+.search-input:focus { border-color: var(--accent); }
+.search-input::placeholder { color: var(--ink-muted); }
+
+.state-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 6px 0;
+}
+.state-list::-webkit-scrollbar { width: 4px; }
+.state-list::-webkit-scrollbar-track { background: transparent; }
+.state-list::-webkit-scrollbar-thumb { background: var(--rule); border-radius: 2px; }
+
+.state-link {
+  display: block;
+  padding: 6px 16px;
+  font-size: 0.83rem;
+  color: var(--ink-muted);
+  text-decoration: none;
+  transition: background 0.1s, color 0.1s;
+  cursor: pointer;
+  border: none;
+  background: none;
+  width: 100%;
+  text-align: left;
+}
+.state-link:hover, .state-link.active {
+  background: var(--accent-bg);
+  color: var(--accent);
+}
+.state-link.hidden { display: none; }
+
+.sidebar-footer {
+  padding: 10px 16px;
+  border-top: 1px solid var(--rule);
+  font-size: 0.7rem;
+  color: var(--ink-muted);
+  line-height: 1.5;
+}
+
+/* ── Main ── */
+.main {
+  margin-left: var(--sidebar-w);
+  flex: 1;
+  padding: 0 32px 80px;
+  max-width: calc(var(--sidebar-w) + 900px);
+}
+
+.page-header {
+  padding: 48px 0 36px;
+  border-bottom: 1px solid var(--rule);
+  margin-bottom: 40px;
+}
+.page-eyebrow {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--accent);
+  margin-bottom: 10px;
+  font-weight: 600;
+}
+.page-title {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 2.8rem;
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--ink);
+  margin-bottom: 14px;
+  text-wrap: balance;
+}
+.page-desc {
+  font-size: 0.95rem;
+  color: var(--ink-muted);
+  max-width: 620px;
+  line-height: 1.7;
+}
+.page-desc strong { color: var(--ink); font-weight: 600; }
+
+/* ── State Card ── */
+.state-section {
+  margin-bottom: 56px;
+  scroll-margin-top: 24px;
+}
+.state-header {
+  display: flex;
+  align-items: flex-end;
+  gap: 16px;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--rule);
+}
+.state-name {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 2.1rem;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--ink);
+}
+.state-agency {
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+  margin-bottom: 2px;
+}
+.state-agency a {
+  color: var(--link);
+  text-decoration: none;
+  font-weight: 500;
+}
+.state-agency a:hover { text-decoration: underline; }
+
+/* ── Tabs ── */
+.tabs {
+  display: flex;
+  gap: 0;
+  margin-bottom: 20px;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  overflow: hidden;
+  width: fit-content;
+}
+.tab-btn {
+  padding: 8px 22px;
+  font-family: 'Epilogue', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  background: var(--surface);
+  color: var(--ink-muted);
+  transition: background 0.15s, color 0.15s;
+  letter-spacing: 0.03em;
+}
+.tab-btn:first-child { border-right: 1px solid var(--rule); }
+.tab-btn.active {
+  background: var(--tab-active-bg);
+  color: var(--tab-active-text);
+}
+.tab-btn:not(.active):hover {
+  background: var(--surface-2);
+  color: var(--ink);
+}
+
+/* ── Entity Panel ── */
+.entity-panel { display: none; }
+.entity-panel.active { display: block; }
+
+/* ── Fee Bar ── */
+.fee-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+.fee-chip {
+  background: var(--fee-bg);
+  border: 1px solid var(--fee-border);
+  border-radius: var(--radius);
+  padding: 7px 14px;
+  font-size: 0.8rem;
+  line-height: 1.4;
+}
+.fee-chip .label {
+  display: block;
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--ink-muted);
+  margin-bottom: 2px;
+}
+.fee-chip .value {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+/* ── Special Notice ── */
+.notice {
+  background: var(--warn-bg);
+  border: 1px solid var(--warn-border);
+  border-left: 4px solid var(--warn-border);
+  border-radius: var(--radius);
+  padding: 12px 16px;
+  margin-bottom: 20px;
+  font-size: 0.83rem;
+  color: var(--warn-text);
+  line-height: 1.6;
+}
+.notice strong { font-weight: 700; }
+
+/* ── Steps ── */
+.steps-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+.step {
+  display: grid;
+  grid-template-columns: 32px 1fr;
+  gap: 0 14px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--rule);
+}
+.step:last-child { border-bottom: none; }
+.step-num {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--step-num);
+  padding-top: 2px;
+  text-align: right;
+}
+.step-body {}
+.step-title {
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--ink);
+  margin-bottom: 5px;
+}
+.step-detail {
+  font-size: 0.87rem;
+  color: var(--ink-muted);
+  line-height: 1.7;
+}
+.step-detail a {
+  color: var(--link);
+  text-decoration: none;
+  font-weight: 500;
+}
+.step-detail a:hover { text-decoration: underline; }
+.step-detail strong { color: var(--ink); font-weight: 600; }
+
+/* ── Annual row ── */
+.annual-row {
+  margin-top: 16px;
+  padding: 10px 14px;
+  background: var(--surface);
+  border-radius: var(--radius);
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+}
+.annual-row .ar-label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--ink-muted);
+  font-weight: 600;
+  flex-shrink: 0;
+  padding-top: 1px;
+}
+
+/* ── Portal button ── */
+.portal-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 16px;
+  padding: 9px 18px;
+  background: var(--accent);
+  color: #fff;
+  border-radius: var(--radius);
+  font-family: 'Epilogue', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.15s;
+}
+.portal-btn:hover { background: var(--accent-hover); }
+.portal-btn svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 2; }
+
+@media (max-width: 768px) {
+  body { flex-direction: column; }
+  .sidebar { position: static; width: 100%; height: auto; border-right: none; border-bottom: 1px solid var(--rule); }
+  .state-list { max-height: 200px; }
+  .main { margin-left: 0; padding: 0 16px 60px; }
+}
+</style>
+</head>
+<body>
+
+<div class="sidebar">
+  <div class="sidebar-head">
+    <div class="sidebar-title">U.S. Business Incorporation Guide</div>
+    <div class="sidebar-subtitle">All 50 States + D.C.</div>
+  </div>
+  <div class="search-wrap">
+    <input class="search-input" type="search" placeholder="Search states…" id="stateSearch" autocomplete="off">
+  </div>
+  <div class="state-list" id="stateList"></div>
+  <div class="sidebar-footer">
+    Step-by-step instructions for filing directly with each state's Secretary of State or equivalent agency. Fees current as of 2025–2026; verify before filing.
+  </div>
+</div>
+
+<div class="main">
+  <div class="page-header">
+    <div class="page-eyebrow">Legal Reference</div>
+    <h1 class="page-title">How to Incorporate a Business in Your Home State</h1>
+    <p class="page-desc">
+      Step-by-step instructions for forming an <strong>LLC</strong> or <strong>Corporation</strong> directly with the Secretary of State (or equivalent state agency) in every U.S. state and Washington D.C. All filings described here go directly to the government — no third-party services required.
+    </p>
+  </div>
+  <div id="stateContent"></div>
+</div>
+
+<script>
+const states = [
+  {
+    id:"alabama",name:"Alabama",
+    agency:"Alabama Secretary of State — Business Services Division",
+    website:"https://sos.alabama.gov",
+    llc:{document:"Certificate of Formation",fee:"$200",time:"7–10 business days (expedited: $100 for 24–48 hrs)",portal:"https://sos.alabama.gov/business-entities",annual:"Annual report due April 15; $100 fee.",notes:""},
+    corp:{document:"Articles of Incorporation",fee:"$100 + $50 per page (min. ~$200 for a 2-page filing)",time:"7–10 business days",portal:"https://sos.alabama.gov/business-entities",annual:"Annual report due April 15; $100 fee.",notes:""}
+  },
+  {
+    id:"alaska",name:"Alaska",
+    agency:"Alaska Division of Corporations, Business and Professional Licensing (DCBPL)",
+    website:"https://www.commerce.alaska.gov/web/cbpl",
+    llc:{document:"Articles of Organization",fee:"$250",time:"10–15 business days",portal:"https://www.commerce.alaska.gov/cbpl/Main/CBPLWeb/BusinessEntity.aspx",annual:"Biennial report due every two years; $100 fee.",notes:"Alaska LLCs must also obtain an Alaska Business License ($50 biennial fee) from the same DCBPL department before conducting business in the state."},
+    corp:{document:"Articles of Incorporation",fee:"$250",time:"10–15 business days",portal:"https://www.commerce.alaska.gov/cbpl/Main/CBPLWeb/BusinessEntity.aspx",annual:"Biennial report due every two years; $100 fee.",notes:"Alaska corporations must also obtain an Alaska Business License ($50 biennial fee) from the DCBPL."}
+  },
+  {
+    id:"arizona",name:"Arizona",
+    agency:"Arizona Corporation Commission (ACC) — Corporations Division",
+    website:"https://ecorp.azcc.gov",
+    llc:{document:"Articles of Organization",fee:"$50 (online) / $85 (paper)",time:"14–16 business days standard; expedited 3–5 days for $35 extra",portal:"https://ecorp.azcc.gov",annual:"Annual report due on the anniversary of formation; fee varies by entity type.",notes:"In Arizona, business entities are filed with the Arizona Corporation Commission, not the Secretary of State. As of September 2023, the former newspaper publication requirement for LLCs has been eliminated — no publication is needed."},
+    corp:{document:"Articles of Incorporation",fee:"$60 (online) / $95 (paper)",time:"14–16 business days standard; expedited available",portal:"https://ecorp.azcc.gov",annual:"Annual report due on the anniversary of incorporation.",notes:"Arizona corporations are filed with the ACC. Unlike LLCs, corporations may still be required to publish notice in a newspaper depending on county and circumstances — confirm with the ACC at time of filing."}
+  },
+  {
+    id:"arkansas",name:"Arkansas",
+    agency:"Arkansas Secretary of State — Business & Commercial Services",
+    website:"https://www.sos.arkansas.gov",
+    llc:{document:"Articles of Organization",fee:"$50",time:"3–5 business days (online filings typically 1–2 days)",portal:"https://www.sos.arkansas.gov/corps/search_all.php",annual:"Franchise tax report due May 1; $150 flat annual fee for LLCs.",notes:""},
+    corp:{document:"Articles of Incorporation",fee:"$50",time:"3–5 business days",portal:"https://www.sos.arkansas.gov/corps/search_all.php",annual:"Franchise tax report due May 1; fee based on capital stock value.",notes:""}
+  },
+  {
+    id:"california",name:"California",
+    agency:"California Secretary of State — Business Programs Division",
+    website:"https://bizfileonline.sos.ca.gov",
+    llc:{document:"Articles of Organization",fee:"$70",time:"3–5 business days (online); paper filings may take several months",portal:"https://bizfileonline.sos.ca.gov",annual:"Statement of Information due within 90 days of formation, then every 2 years; $20 fee. Plus $800 minimum annual franchise tax due to the Franchise Tax Board (FTB).",notes:"California LLCs owe an $800 minimum annual franchise tax to the FTB regardless of income or activity, due by the 15th day of the 4th month after formation. LLCs with over $250,000 in gross receipts pay an additional fee (up to $11,790). Register separately with the FTB at ftb.ca.gov and file Form 568 annually."},
+    corp:{document:"Articles of Incorporation",fee:"$100",time:"3–5 business days (online)",portal:"https://bizfileonline.sos.ca.gov",annual:"Statement of Information due within 90 days of incorporation, then annually; $25 fee. Plus $800 minimum annual franchise tax to the FTB.",notes:"California S-corporations pay 1.5% of net income (minimum $800) to the FTB. C-corporations pay 8.84% of net income. Register with both the Secretary of State and the Franchise Tax Board."}
+  },
+  {
+    id:"colorado",name:"Colorado",
+    agency:"Colorado Secretary of State — Business Organizations",
+    website:"https://www.sos.state.co.us/biz",
+    llc:{document:"Articles of Organization",fee:"$50",time:"Immediate upon online filing",portal:"https://www.sos.state.co.us/biz",annual:"Annual report due during the anniversary month of formation; $10 fee.",notes:"Colorado filings are exclusively online — paper filings are not accepted for most entity types. The $10 annual report fee is among the lowest in the country."},
+    corp:{document:"Articles of Incorporation",fee:"$50",time:"Immediate upon online filing",portal:"https://www.sos.state.co.us/biz",annual:"Annual report due during the anniversary month of incorporation; $10 fee.",notes:"Colorado's online-only system provides immediate filing confirmation with very low ongoing costs."}
+  },
+  {
+    id:"connecticut",name:"Connecticut",
+    agency:"Connecticut Secretary of State — Commercial Recording Division",
+    website:"https://portal.ct.gov/SOTS",
+    llc:{document:"Certificate of Organization",fee:"$120",time:"5–7 business days",portal:"https://www.concord-sots.ct.gov/CONCORD",annual:"Annual report due between February 1 and March 31; $80 fee.",notes:""},
+    corp:{document:"Certificate of Incorporation",fee:"$250",time:"5–7 business days",portal:"https://www.concord-sots.ct.gov/CONCORD",annual:"Annual report due between February 1 and March 31; $150 fee.",notes:""}
+  },
+  {
+    id:"delaware",name:"Delaware",
+    agency:"Delaware Division of Corporations — Department of State",
+    website:"https://corp.delaware.gov",
+    llc:{document:"Certificate of Formation",fee:"$110",time:"Same-day available (orders before 2 p.m. ET, $100 extra); standard 2–5 days",portal:"https://corp.delaware.gov/howtoform/",annual:"No annual report for LLCs; annual franchise tax of $300 due June 1.",notes:"Delaware is the most popular state for business formation due to its business-friendly Court of Chancery, flexible LLC Act, and established case law. Many startups and large corporations form here even without a Delaware presence."},
+    corp:{document:"Certificate of Incorporation",fee:"$109 minimum (scales with authorized shares)",time:"Same-day available (before 2 p.m. ET, $100 extra); standard 2–5 days",portal:"https://corp.delaware.gov/howtoform/",annual:"Annual franchise tax due March 1 (minimum $175 using Authorized Shares Method, or less via Assumed Par Value Capital Method). Annual report $50 fee.",notes:"Delaware's Court of Chancery is a specialized business court with centuries of predictable corporate case law. Venture capital investors and public markets strongly prefer Delaware C-Corps for investment and exit transactions."}
+  },
+  {
+    id:"florida",name:"Florida",
+    agency:"Florida Division of Corporations — Department of State (Sunbiz)",
+    website:"https://dos.myflorida.com/sunbiz",
+    llc:{document:"Articles of Organization",fee:"$125 (includes $25 registered agent designation fee)",time:"Approximately 2–5 business days (online)",portal:"https://dos.myflorida.com/sunbiz/start-a-business/efile-articles-of-organization/",annual:"Annual report due by May 1; $138.75 fee. Late filings after May 1 incur a $400 penalty.",notes:"Florida's $400 late annual report penalty is among the harshest in the country. Set a May 1 deadline reminder at formation."},
+    corp:{document:"Articles of Incorporation",fee:"$70 (includes $35 registered agent designation fee)",time:"Approximately 2–5 business days (online)",portal:"https://dos.myflorida.com/sunbiz/start-a-business/efile-articles-of-incorporation/",annual:"Annual report due by May 1; $150 fee. Late penalty of $400 after May 1.",notes:"Florida has no personal income tax but imposes a 5.5% corporate income tax on C-corporations. The $400 late penalty applies to corporations as well."}
+  },
+  {
+    id:"georgia",name:"Georgia",
+    agency:"Georgia Secretary of State — Corporations Division",
+    website:"https://sos.ga.gov/page/corporations",
+    llc:{document:"Articles of Organization",fee:"$100",time:"7 business days (standard); expedited 3-day for $100 extra; 1-day for $250 extra",portal:"https://ecorp.sos.ga.gov",annual:"Annual registration due April 1; $50 fee.",notes:""},
+    corp:{document:"Articles of Incorporation",fee:"$100",time:"7 business days (standard); expedited options available",portal:"https://ecorp.sos.ga.gov",annual:"Annual registration due April 1; $50 fee.",notes:""}
+  },
+  {
+    id:"hawaii",name:"Hawaii",
+    agency:"Hawaii Dept. of Commerce & Consumer Affairs — Business Registration Division (BREG)",
+    website:"https://cca.hawaii.gov/breg/",
+    llc:{document:"Articles of Organization",fee:"$50",time:"5–7 business days",portal:"https://hbe.ehawaii.gov/documents/welcome.html",annual:"Annual report due by the end of the quarter in which the formation anniversary falls; $12.50 fee.",notes:""},
+    corp:{document:"Articles of Incorporation",fee:"$50",time:"5–7 business days",portal:"https://hbe.ehawaii.gov/documents/welcome.html",annual:"Annual report due by end of anniversary quarter; $12.50 fee.",notes:""}
+  },
+  {
+    id:"idaho",name:"Idaho",
+    agency:"Idaho Secretary of State — Business Entities",
+    website:"https://sos.idaho.gov",
+    llc:{document:"Certificate of Organization",fee:"$100",time:"5–10 business days; same-day expedited for $40",portal:"https://sos.idaho.gov/business-services-content/forms-fees/",annual:"Annual report due by end of anniversary month; no filing fee.",notes:"Idaho's annual report is free to file, making it one of the most LLC-friendly states for ongoing compliance costs."},
+    corp:{document:"Articles of Incorporation",fee:"$100",time:"5–10 business days; same-day expedited for $40",portal:"https://sos.idaho.gov/business-services-content/forms-fees/",annual:"Annual report due by end of anniversary month; no filing fee.",notes:""}
+  },
+  {
+    id:"illinois",name:"Illinois",
+    agency:"Illinois Secretary of State — Department of Business Services",
+    website:"https://www.ilsos.gov/departments/business_services/home.html",
+    llc:{document:"Articles of Organization",fee:"$150",time:"10–15 business days; expedited $100 for 24-hour processing",portal:"https://www.ilsos.gov/departments/business_services/llc/home.html",annual:"Annual report due before the first day of the anniversary month; $75 fee.",notes:""},
+    corp:{document:"Articles of Incorporation",fee:"$150 minimum (scales with authorized shares above 900,000)",time:"10–15 business days; expedited available",portal:"https://www.ilsos.gov/departments/business_services/corp/home.html",annual:"Annual report due before the first day of the anniversary month; fee based on paid-in capital.",notes:""}
+  },
+  {
+    id:"indiana",name:"Indiana",
+    agency:"Indiana Secretary of State — Business Services Division",
+    website:"https://sos.in.gov/sos/bus",
+    llc:{document:"Articles of Organization",fee:"$95 (online) / $100 (paper)",time:"1–3 business days (online)",portal:"https://inbiz.in.gov",annual:"Biennial report due in the anniversary month every two years; $32 fee.",notes:"Indiana's INBiz portal handles all business formation filings and allows you to complete registration, name check, and payment in a single session."},
+    corp:{document:"Articles of Incorporation",fee:"$95 (online) / $100 (paper)",time:"1–3 business days (online)",portal:"https://inbiz.in.gov",annual:"Biennial report due in the anniversary month every two years; $32 fee.",notes:""}
+  },
+  {
+    id:"iowa",name:"Iowa",
+    agency:"Iowa Secretary of State — Business Services",
+    website:"https://sos.iowa.gov/business/FormsAndFees.html",
+    llc:{document:"Certificate of Organization",fee:"$50",time:"5–7 business days",portal:"https://sos.iowa.gov/business/index.html",annual:"Biennial report due April 1 in odd-numbered years; $30 fee.",notes:""},
+    corp:{document:"Articles of Incorporation",fee:"$50",time:"5–7 business days",portal:"https://sos.iowa.gov/business/index.html",annual:"Biennial report due April 1 in odd-numbered years; $30 fee.",notes:""}
+  },
+  {
+    id:"kansas",name:"Kansas",
+    agency:"Kansas Secretary of State — Business Services",
+    website:"https://www.sos.ks.gov/businesses/businesses.html",
+    llc:{document:"Articles of Organization",fee:"$160 (online) / $165 (paper)",time:"5–7 business days",portal:"https://www.sos.ks.gov/businesses/businesses.html",annual:"Annual report due in the anniversary month; $55 fee.",notes:""},
+    corp:{document:"Articles of Incorporation",fee:"$90 minimum (online $85); scales with authorized shares above 10,000",time:"5–7 business days",portal:"https://www.sos.ks.gov/businesses/businesses.html",annual:"Annual report due in the anniversary month; fee based on capital stock.",notes:""}
+  },
+  {
+    id:"kentucky",name:"Kentucky",
+    agency:"Kentucky Secretary of State — Business Filings",
+    website:"https://www.sos.ky.gov/bus/business-filings/Pages/default.aspx",
+    llc:{document:"Articles of Organization",fee:"$40",time:"5–7 business days",portal:"https://app.sos.ky.gov/ftlogin.aspx",annual:"Annual report due June 30; $15 fee.",notes:"Kentucky has one of the lowest LLC formation fees in the U.S. ($40) and a $15 annual report fee, making it an economical state for ongoing compliance."},
+    corp:{document:"Articles of Incorporation",fee:"$50 minimum (scales with authorized shares)",time:"5–7 business days",portal:"https://app.sos.ky.gov/ftlogin.aspx",annual:"Annual report due June 30; $15 fee.",notes:""}
+  },
+  {
+    id:"louisiana",name:"Louisiana",
+    agency:"Louisiana Secretary of State — Commercial Division",
+    website:"https://www.sos.la.gov/BusinessServices",
+    llc:{document:"Articles of Organization",fee:"$100",time:"3–5 business days",portal:"https://coraweb.sos.la.gov/CommercialSearch/CommercialSearch.aspx",annual:"Annual report due on the anniversary of formation; $30 fee.",notes:""},
+    corp:{document:"Articles of Incorporation",fee:"$75",time:"3–5 business days",portal:"https://coraweb.sos.la.gov/CommercialSearch/CommercialSearch.aspx",annual:"Annual report due on the anniversary of incorporation; $30 fee.",notes:""}
+  },
+  {
+    id:"maine",name:"Maine",
+    agency:"Maine Secretary of State — Division of Corporations, Elections & Commissions",
+    website:"https://www.maine.gov/sos/cec/corp/index.html",
+    llc:{document:"Certificate of Formation",fee:"$175",time:"5–10 business days",portal:"https://www.maine.gov/cgi-bin/online/sos/corp/index.pl",annual:"Annual report due June 1; $85 fee.",notes:"Maine requires LLCs to maintain a written operating agreement, though it does not need to be filed with the state."},
+    corp:{document:"Articles of Incorporation",fee:"$145",time:"5–10 business days",portal:"https://www.maine.gov/cgi-bin/online/sos/corp/index.pl",annual:"Annual report due June 1; $85 fee.",notes:""}
+  },
+  {
+    id:"maryland",name:"Maryland",
+    agency:"Maryland State Dept. of Assessments & Taxation (SDAT)",
+    website:"https://dat.maryland.gov/businesses",
+    llc:{document:"Articles of Organization",fee:"$100",time:"7–10 business days; expedited 1–2 days for $50 extra",portal:"https://egov.maryland.gov/businessexpress",annual:"Annual personal property return due April 15; $300 fee.",notes:"Maryland business entities are filed with SDAT — not the Secretary of State. The $300 annual report fee is among the highest in the nation. LLCs with no personal property in Maryland still pay a $100 annual fee instead."},
+    corp:{document:"Articles of Incorporation",fee:"$100",time:"7–10 business days; expedited available",portal:"https://egov.maryland.gov/businessexpress",annual:"Annual personal property return due April 15; $300 fee.",notes:"Maryland imposes a state corporate income tax; consult a CPA regarding the applicable rate for your corporation."}
+  },
+  {
+    id:"massachusetts",name:"Massachusetts",
+    agency:"Massachusetts Secretary of State — Corporations Division",
+    website:"https://corp.sec.state.ma.us",
+    llc:{document:"Certificate of Organization",fee:"$500",time:"5–7 business days",portal:"https://corp.sec.state.ma.us/CorpWeb/CorpSearch/CorpSearch.aspx",annual:"Annual report due on or before the anniversary date; $500 fee.",notes:"Massachusetts has among the highest LLC fees in the country: $500 to form and $500 annually. Factor this into your state selection decision — particularly if comparing to neighboring states."},
+    corp:{document:"Articles of Organization",fee:"$275",time:"5–7 business days",portal:"https://corp.sec.state.ma.us/CorpWeb/CorpSearch/CorpSearch.aspx",annual:"Annual report due on or before the anniversary date; $125 fee.",notes:""}
+  },
+  {
+    id:"michigan",name:"Michigan",
+    agency:"Michigan Dept. of Licensing & Regulatory Affairs (LARA) — Bureau of Corporations",
+    website:"https://www.michigan.gov/lara/bureau-list/bcs/corp",
+    llc:{document:"Articles of Organization",fee:"$50",time:"7–10 business days; same-day expedited for $100",portal:"https://cofs.lara.state.mi.us/CorpWeb/CorpFilings/CorpFilings.aspx",annual:"Annual statement due February 15; $25 fee.",notes:"Michigan business filings are processed by LARA, not the Secretary of State. Use the Corporations Online Filing System (COFS) at the LARA portal."},
+    corp:{document:"Articles of Incorporation",fee:"$60",time:"7–10 business days; expedited available",portal:"https://cofs.lara.state.mi.us/CorpWeb/CorpFilings/CorpFilings.aspx",annual:"Annual statement due May 15; $25 fee.",notes:""}
+  },
+  {
+    id:"minnesota",name:"Minnesota",
+    agency:"Minnesota Secretary of State — Business & Liens Section",
+    website:"https://www.sos.state.mn.us/business-liens/start-a-business/",
+    llc:{document:"Articles of Organization",fee:"$135 (online) / $155 (paper or in-person)",time:"5–7 business days; same-day in-person at the St. Paul office",portal:"https://mblsportal.sos.state.mn.us/",annual:"Annual renewal due December 31; no filing fee for LLCs.",notes:"Minnesota's LLC annual renewal is free, making it one of the lowest-cost states for ongoing LLC compliance."},
+    corp:{document:"Articles of Incorporation",fee:"$135 (online) / $155 (paper)",time:"5–7 business days",portal:"https://mblsportal.sos.state.mn.us/",annual:"Annual renewal due December 31; no filing fee.",notes:""}
+  },
+  {
+    id:"mississippi",name:"Mississippi",
+    agency:"Mississippi Secretary of State — Business Services Division",
+    website:"https://www.sos.ms.gov/BusinessServices",
+    llc:{document:"Certificate of Formation",fee:"$50",time:"5–7 business days",portal:"https://corp.sos.ms.gov",annual:"Annual report due April 15; no filing fee.",notes:"Mississippi's annual report is free to file for LLCs — a low-cost state for ongoing compliance."},
+    corp:{document:"Articles of Incorporation",fee:"$50",time:"5–7 business days",portal:"https://corp.sos.ms.gov",annual:"Annual report due April 15; $25 fee.",notes:""}
+  },
+  {
+    id:"missouri",name:"Missouri",
+    agency:"Missouri Secretary of State — Corporations Division",
+    website:"https://www.sos.mo.gov/business",
+    llc:{document:"Articles of Organization",fee:"$50",time:"5–7 business days",portal:"https://bsd.sos.mo.gov/BusinessEntity/BESearch.aspx",annual:"No annual report required for domestic Missouri LLCs.",notes:"Missouri does not require LLCs to file an annual report, which significantly reduces ongoing compliance burdens. However, Missouri law does require LLCs to maintain a written operating agreement."},
+    corp:{document:"Articles of Incorporation",fee:"$58 minimum (scales with authorized shares above 30,000)",time:"5–7 business days",portal:"https://bsd.sos.mo.gov/BusinessEntity/BESearch.aspx",annual:"No annual report required for domestic Missouri corporations.",notes:"Missouri is notable for not requiring annual reports for either domestic LLCs or corporations, making it one of the most compliance-friendly states."}
+  },
+  {
+    id:"montana",name:"Montana",
+    agency:"Montana Secretary of State — Business Services Bureau",
+    website:"https://sos.mt.gov/Business",
+    llc:{document:"Articles of Organization",fee:"$70",time:"5–7 business days",portal:"https://biz.sosmt.gov",annual:"Annual report due April 15; $20 fee.",notes:""},
+    corp:{document:"Articles of Incorporation",fee:"$70",time:"5–7 business days",portal:"https://biz.sosmt.gov",annual:"Annual report due April 15; $15 fee.",notes:""}
+  },
+  {
+    id:"nebraska",name:"Nebraska",
+    agency:"Nebraska Secretary of State — Business Services Division",
+    website:"https://www.nebraska.gov/sos/corp/index.cgi",
+    llc:{document:"Certificate of Organization",fee:"$100 (online) / $110 (paper)",time:"5–7 business days",portal:"https://www.nebraska.gov/sos/corp/index.cgi",annual:"Biennial report due in April every two years; $13 fee.",notes:"Nebraska requires LLCs to publish a Notice of Organization in a legal newspaper in the county of the registered agent for three consecutive weeks. After publication, obtain an Affidavit of Publication from the newspaper. Publication costs range from approximately $100–$300 depending on the county."},
+    corp:{document:"Articles of Incorporation",fee:"$65 minimum (based on authorized capital — $10 per $10,000 of authorized capital)",time:"5–7 business days",portal:"https://www.nebraska.gov/sos/corp/index.cgi",annual:"Biennial report due in March every two years; fee based on authorized capital.",notes:"Nebraska corporations must also publish notice of incorporation in a legal newspaper for three consecutive weeks."}
+  },
+  {
+    id:"nevada",name:"Nevada",
+    agency:"Nevada Secretary of State — Commercial Recordings Division",
+    website:"https://esos.nv.gov",
+    llc:{document:"Articles of Organization",fee:"$75 (articles) + $200 (state business license) + $150 (initial list) = $425 total",time:"3–5 business days; same-day and next-day expedited available for additional fee",portal:"https://esos.nv.gov",annual:"Annual list of managers/members due by end of anniversary month; $350 fee (includes $200 state business license renewal).",notes:"Nevada requires three simultaneous filings at formation: (1) Articles of Organization, (2) Initial List of Managers or Members, and (3) State Business License Application. All are filed together and must be paid at once. Nevada has no state income tax and strong asset protection laws, but carries higher ongoing annual costs."},
+    corp:{document:"Articles of Incorporation",fee:"$75 (articles) + $500 (state business license) + $150 (initial list) = $725 minimum",time:"3–5 business days; expedited available",portal:"https://esos.nv.gov",annual:"Annual list of officers/directors due by end of anniversary month; $650 fee (includes $500 business license renewal).",notes:"Nevada's $500 annual business license renewal for corporations is a significant ongoing cost. Nevada provides strong director and officer liability protection and no state corporate income tax."}
+  },
+  {
+    id:"new-hampshire",name:"New Hampshire",
+    agency:"New Hampshire Secretary of State — Corporation Division",
+    website:"https://www.sos.nh.gov/corporations",
+    llc:{document:"Certificate of Formation",fee:"$100",time:"5–10 business days",portal:"https://quickstart.sos.nh.gov/online/Account/LandingPage",annual:"Annual report due April 1; $100 fee.",notes:""},
+    corp:{document:"Articles of Incorporation",fee:"$100",time:"5–10 business days",portal:"https://quickstart.sos.nh.gov/online/Account/LandingPage",annual:"Annual report due April 1; $100 fee.",notes:""}
+  },
+  {
+    id:"new-jersey",name:"New Jersey",
+    agency:"New Jersey Division of Revenue and Enterprise Services",
+    website:"https://www.njportal.com/DOR/BusinessFormation",
+    llc:{document:"Public Records Filing for New Business Entity",fee:"$125",time:"Immediate for online filings; 2–3 weeks for paper",portal:"https://www.njportal.com/DOR/BusinessFormation",annual:"Annual report due on the anniversary of formation; $75 fee.",notes:"New Jersey business formations are filed with the Division of Revenue, not the Secretary of State. All filings go through the NJ Business Formation portal. New Jersey has no income tax on pass-through entities at the entity level."},
+    corp:{document:"Certificate of Incorporation",fee:"$125",time:"Immediate for online filings",portal:"https://www.njportal.com/DOR/BusinessFormation",annual:"Annual report due on the anniversary of incorporation; $75 fee.",notes:""}
+  },
+  {
+    id:"new-mexico",name:"New Mexico",
+    agency:"New Mexico Secretary of State — Business Services Division",
+    website:"https://www.sos.nm.gov/business-services/",
+    llc:{document:"Articles of Organization",fee:"$50",time:"5–7 business days",portal:"https://portal.sos.state.nm.us/BFS/online",annual:"No annual report required for New Mexico LLCs.",notes:"New Mexico has no annual report requirement for LLCs — one of the most administratively light states. Combined with the low $50 formation fee, it is among the most affordable states for LLC formation and maintenance."},
+    corp:{document:"Articles of Incorporation",fee:"$100",time:"5–7 business days",portal:"https://portal.sos.state.nm.us/BFS/online",annual:"Annual report due by the 15th day of the 3rd month after fiscal year end; $25 fee.",notes:""}
+  },
+  {
+    id:"new-york",name:"New York",
+    agency:"New York Dept. of State — Division of Corporations",
+    website:"https://dos.ny.gov/form-corporation-or-other-business-entity",
+    llc:{document:"Articles of Organization",fee:"$200",time:"7–10 business days; 2-day expedited for $25 extra",portal:"https://appext20.dos.ny.gov/corp_public/CORPSEARCH.ENTITY_SEARCH_ENTRY",annual:"Biennial statement due every two years in the anniversary month; $9 fee.",notes:"PUBLICATION REQUIREMENT: New York law requires all LLCs to publish a notice of formation in two newspapers (one weekly, one daily) designated by the county clerk in the county of the LLC's principal office — for six consecutive weeks. After publication, you must file an Affidavit of Publication with the Dept. of State. Publication costs vary widely: in NYC-area counties they can exceed $1,500–$2,000; in upstate counties, $100–$400. Failure to complete publication within 120 days of formation suspends the LLC's authority to do business in New York."},
+    corp:{document:"Certificate of Incorporation",fee:"$125",time:"7–10 business days; expedited available",portal:"https://appext20.dos.ny.gov/corp_public/CORPSEARCH.ENTITY_SEARCH_ENTRY",annual:"Biennial statement due every two years in the anniversary month; $9 fee.",notes:"New York corporations are not subject to the newspaper publication requirement that applies to LLCs."}
+  },
+  {
+    id:"north-carolina",name:"North Carolina",
+    agency:"North Carolina Secretary of State — Business Registration Division",
+    website:"https://www.sosnc.gov/online_services/business_registration",
+    llc:{document:"Articles of Organization",fee:"$125",time:"5–7 business days; same-day at Raleigh office for $200",portal:"https://www.sosnc.gov/online_services/business_registration",annual:"Annual report due April 15; $202 fee.",notes:""},
+    corp:{document:"Articles of Incorporation",fee:"$125",time:"5–7 business days",portal:"https://www.sosnc.gov/online_services/business_registration",annual:"Annual report due April 15; $20 fee for profit corporations.",notes:""}
+  },
+  {
+    id:"north-dakota",name:"North Dakota",
+    agency:"North Dakota Secretary of State — Business Registrations",
+    website:"https://sos.nd.gov/business/business-services",
+    llc:{document:"Articles of Organization",fee:"$135",time:"5–7 business days",portal:"https://firststop.sos.nd.gov",annual:"Annual report due November 15; $50 fee.",notes:""},
+    corp:{document:"Articles of Incorporation",fee:"$100",time:"5–7 business days",portal:"https://firststop.sos.nd.gov",annual:"Annual report due November 15; $25 fee.",notes:""}
+  },
+  {
+    id:"ohio",name:"Ohio",
+    agency:"Ohio Secretary of State — Business Services Division",
+    website:"https://www.ohiosos.gov/businesses/",
+    llc:{document:"Articles of Organization",fee:"$99",time:"2–5 business days; 2-hour in-person expedited at SoS office",portal:"https://www.ohiosos.gov/businesses/information-on-starting-and-maintaining-a-business/",annual:"No separate annual report required. Ohio LLCs file a Commercial Activity Tax (CAT) report with the Dept. of Taxation if gross receipts exceed $150,000.",notes:"Ohio does not require a traditional annual report for LLCs, simplifying ongoing compliance. If your LLC's gross receipts exceed $150,000 annually, register for and file the CAT with the Ohio Dept. of Taxation."},
+    corp:{document:"Articles of Incorporation",fee:"$99",time:"2–5 business days",portal:"https://www.ohiosos.gov/businesses/",annual:"No separate annual report for domestic corporations; CAT applies if receipts exceed $150,000.",notes:""}
+  },
+  {
+    id:"oklahoma",name:"Oklahoma",
+    agency:"Oklahoma Secretary of State — Business Filing Department",
+    website:"https://www.sos.ok.gov/corp/filingForms.aspx",
+    llc:{document:"Articles of Organization",fee:"$100",time:"3–5 business days",portal:"https://www.sos.ok.gov/Corp/OnlineFilings.aspx",annual:"Annual certificate due on the anniversary of formation; $25 fee.",notes:""},
+    corp:{document:"Certificate of Incorporation",fee:"$50 minimum (scales with authorized shares: $1/1,000 for first 50,000; $0.50/1,000 for next 250,000; $0.10/1,000 above that)",time:"3–5 business days",portal:"https://www.sos.ok.gov/Corp/OnlineFilings.aspx",annual:"Annual certificate due; fee varies based on capital stock.",notes:""}
+  },
+  {
+    id:"oregon",name:"Oregon",
+    agency:"Oregon Secretary of State — Corporation Division",
+    website:"https://sos.oregon.gov/business/Pages/register.aspx",
+    llc:{document:"Articles of Organization",fee:"$100",time:"3–5 business days",portal:"https://sos.oregon.gov/business/Pages/register.aspx",annual:"Annual report due by the anniversary date; $100 fee.",notes:""},
+    corp:{document:"Articles of Incorporation",fee:"$100",time:"3–5 business days",portal:"https://sos.oregon.gov/business/Pages/register.aspx",annual:"Annual report due by the anniversary date; $100 fee.",notes:""}
+  },
+  {
+    id:"pennsylvania",name:"Pennsylvania",
+    agency:"Pennsylvania Dept. of State — Bureau of Corporations & Charitable Organizations",
+    website:"https://www.dos.pa.gov/BusinessCharities/Business/RegistrationForms",
+    llc:{document:"Certificate of Organization",fee:"$125",time:"7–10 business days; expedited available",portal:"https://www.corporations.pa.gov/search/corpsearch",annual:"Annual report required (introduced 2024–2025); $7 fee — verify current requirements with the DOS.",notes:"Pennsylvania LLCs must file a Docketing Statement (Form DSCB:15-134A) alongside the Certificate of Organization. This statement captures the principal office address and must accompany every formation filing."},
+    corp:{document:"Articles of Incorporation",fee:"$125",time:"7–10 business days",portal:"https://www.corporations.pa.gov/search/corpsearch",annual:"Annual report required; $7 fee for profit corporations.",notes:"Pennsylvania corporations must also file a Docketing Statement (Form DSCB:15-134A) alongside the Articles of Incorporation."}
+  },
+  {
+    id:"rhode-island",name:"Rhode Island",
+    agency:"Rhode Island Secretary of State — Division of Business Services",
+    website:"https://business.sos.ri.gov",
+    llc:{document:"Articles of Organization",fee:"$150",time:"5–7 business days",portal:"https://business.sos.ri.gov",annual:"Annual report due November 1; $50 fee.",notes:""},
+    corp:{document:"Articles of Incorporation",fee:"$230",time:"5–7 business days",portal:"https://business.sos.ri.gov",annual:"Annual report due November 1; $50 fee.",notes:""}
+  },
+  {
+    id:"south-carolina",name:"South Carolina",
+    agency:"South Carolina Secretary of State — Business Filings Division",
+    website:"https://www.sos.sc.gov/Business%20Filings",
+    llc:{document:"Articles of Organization",fee:"$110",time:"5–7 business days",portal:"https://businessfilings.sc.gov",annual:"Annual report due by the 15th day of the 4th month after fiscal year end; $25 fee.",notes:""},
+    corp:{document:"Articles of Incorporation",fee:"$135",time:"5–7 business days",portal:"https://businessfilings.sc.gov",annual:"Annual report due by the 15th day of the 3rd month after fiscal year end; $25 fee.",notes:""}
+  },
+  {
+    id:"south-dakota",name:"South Dakota",
+    agency:"South Dakota Secretary of State — Business Services",
+    website:"https://sdsos.gov/business-services/",
+    llc:{document:"Articles of Organization",fee:"$150 (online) / $165 (paper)",time:"5–7 business days",portal:"https://sosenterprise.sd.gov/BusinessServices/Business/FilingSearch.aspx",annual:"Annual report due the 1st day of the 2nd month of the anniversary year; $50 fee.",notes:"South Dakota has no state income tax, making it attractive for owners who reside in or relocate to the state."},
+    corp:{document:"Articles of Incorporation",fee:"$150 (online) / $165 (paper)",time:"5–7 business days",portal:"https://sosenterprise.sd.gov/BusinessServices/Business/FilingSearch.aspx",annual:"Annual report due the 1st day of the 2nd month of the anniversary year; $50 fee.",notes:"South Dakota has no state income tax and no corporate income tax."}
+  },
+  {
+    id:"tennessee",name:"Tennessee",
+    agency:"Tennessee Secretary of State — Division of Business Services",
+    website:"https://sos.tn.gov/business",
+    llc:{document:"Articles of Organization",fee:"$50 per member (minimum $300, maximum $3,000)",time:"5–7 business days",portal:"https://tnbear.tn.gov",annual:"Annual report due April 1; same per-member fee formula as formation (minimum $300).",notes:"Tennessee's fee structure charges $50 per LLC member, with a minimum of $300 and a cap of $3,000. A single-member LLC pays $300; a 10-member LLC pays $500; a 60-member LLC pays $3,000. This same formula applies to the annual report fee each year."},
+    corp:{document:"Charter",fee:"$100 minimum (scales with authorized shares: $1/1,000 shares up to 20,000; $0.50/1,000 from 20,001–2,000,000; $0.10/1,000 above that)",time:"5–7 business days",portal:"https://tnbear.tn.gov",annual:"Annual report due April 1; $20 fee.",notes:"Tennessee refers to its corporate formation document as a 'Charter' rather than Articles of Incorporation."}
+  },
+  {
+    id:"texas",name:"Texas",
+    agency:"Texas Secretary of State — Corporations Section",
+    website:"https://www.sos.state.tx.us/corp/index.shtml",
+    llc:{document:"Certificate of Formation",fee:"$300",time:"1–3 business days (online); 3–5 days (mail); same-day expedited at SoS office",portal:"https://www.sos.state.tx.us/corp/forms_boc.shtml",annual:"No annual report to the SoS; however, a Franchise Tax Report and Public Information Report must be filed with the Texas Comptroller by May 15 each year.",notes:"Texas imposes a franchise tax ('margin tax') on most LLCs. The rate is 0.75% of taxable margin for most businesses (0.375% for qualifying wholesale/retail). Entities with annualized revenue below approximately $2.47 million (2024 threshold) pay no tax but must still file a No Tax Due report and Public Information Report annually."},
+    corp:{document:"Certificate of Formation",fee:"$300",time:"1–3 business days (online)",portal:"https://www.sos.state.tx.us/corp/forms_boc.shtml",annual:"Annual Franchise Tax Report and Public Information Report due May 15 to the Texas Comptroller.",notes:"Texas uses 'Certificate of Formation' for both LLCs and corporations. The same franchise tax and Public Information Report requirements apply to corporations."}
+  },
+  {
+    id:"utah",name:"Utah",
+    agency:"Utah Division of Corporations & Commercial Code",
+    website:"https://corporations.utah.gov",
+    llc:{document:"Certificate of Organization",fee:"$54 (online) / $70 (paper)",time:"Immediate for online filings",portal:"https://corporations.utah.gov",annual:"Annual renewal due by end of anniversary month; $18 fee.",notes:"Utah filings are handled by the Division of Corporations, which operates under the Lieutenant Governor's Office — not the Secretary of State. Utah's online filing provides immediate processing."},
+    corp:{document:"Articles of Incorporation",fee:"$72 (online) / $87 (paper)",time:"Immediate for online filings",portal:"https://corporations.utah.gov",annual:"Annual renewal due by end of anniversary month; $18 fee.",notes:""}
+  },
+  {
+    id:"vermont",name:"Vermont",
+    agency:"Vermont Secretary of State — Corporations Division",
+    website:"https://sos.vermont.gov/corporations/",
+    llc:{document:"Articles of Organization",fee:"$125",time:"5–7 business days",portal:"https://www.vtsosonline.com/online/",annual:"Annual report due by end of anniversary month; $35 fee.",notes:""},
+    corp:{document:"Articles of Incorporation",fee:"$125",time:"5–7 business days",portal:"https://www.vtsosonline.com/online/",annual:"Annual report due by end of anniversary month; $45 fee.",notes:""}
+  },
+  {
+    id:"virginia",name:"Virginia",
+    agency:"Virginia State Corporation Commission (SCC) — Clerk's Office",
+    website:"https://www.scc.virginia.gov/clk/bus_ent.aspx",
+    llc:{document:"Articles of Organization",fee:"$100",time:"Immediate for online filings; 7–10 days for paper",portal:"https://cis.scc.virginia.gov",annual:"Annual registration fee due each year; $50 fee.",notes:"Virginia business entities are regulated by the State Corporation Commission (SCC), not the Secretary of State. The SCC levies an annual registration fee rather than requiring a traditional annual report with financial disclosures."},
+    corp:{document:"Articles of Incorporation",fee:"$75 minimum (based on authorized shares — $25/25,000 shares up to 25M shares; $2/25,000 shares above that)",time:"Immediate for online filings",portal:"https://cis.scc.virginia.gov",annual:"Annual registration fee due each year; $100 minimum (varies with authorized shares).",notes:""}
+  },
+  {
+    id:"washington",name:"Washington",
+    agency:"Washington Secretary of State — Corporations & Charities Division",
+    website:"https://www.sos.wa.gov/corps/",
+    llc:{document:"Certificate of Formation",fee:"$200 (online) / $230 (paper)",time:"2–3 business days (online)",portal:"https://ccfs.sos.wa.gov",annual:"Annual report due in the anniversary month; $60 fee.",notes:"Washington imposes a Business & Occupation (B&O) tax — a gross receipts tax — on most businesses. After formation, register with the Washington Dept. of Revenue at dor.wa.gov to obtain a UBI (Unified Business Identifier) and fulfill B&O tax obligations."},
+    corp:{document:"Articles of Incorporation",fee:"$200 (online) / $230 (paper)",time:"2–3 business days (online)",portal:"https://ccfs.sos.wa.gov",annual:"Annual report due in the anniversary month; $60 fee.",notes:"Washington corporations must also register with the WA Dept. of Revenue and pay the B&O gross receipts tax."}
+  },
+  {
+    id:"dc",name:"Washington D.C.",
+    agency:"DC Dept. of Licensing & Consumer Protection (DLCP) — Corporations Division",
+    website:"https://dlcp.dc.gov/service/start-a-business-in-dc",
+    llc:{document:"Articles of Organization",fee:"$99",time:"3–5 business days",portal:"https://mybiz.dc.gov",annual:"Biennial report due every two years; $300 fee.",notes:"D.C. also requires most businesses to obtain a Basic Business License (BBL) from the DLCP — separate from entity formation. BBL costs $99–$200 depending on the license category and is renewed biennially."},
+    corp:{document:"Articles of Incorporation",fee:"$99",time:"3–5 business days",portal:"https://mybiz.dc.gov",annual:"Biennial report due every two years; $300 fee.",notes:"D.C. imposes a franchise tax on corporations at 8.25% on net income attributable to D.C. operations — one of the higher corporate tax rates in the country. Consult a tax professional before choosing D.C. as your incorporation jurisdiction."}
+  },
+  {
+    id:"west-virginia",name:"West Virginia",
+    agency:"West Virginia Secretary of State — Business & Licensing Division",
+    website:"https://business4.wv.gov",
+    llc:{document:"Articles of Organization",fee:"$100",time:"5–7 business days",portal:"https://business4.wv.gov",annual:"Annual report due July 1; $25 fee.",notes:""},
+    corp:{document:"Articles of Incorporation",fee:"$65",time:"5–7 business days",portal:"https://business4.wv.gov",annual:"Annual report due July 1; $25 fee.",notes:""}
+  },
+  {
+    id:"wisconsin",name:"Wisconsin",
+    agency:"Wisconsin Dept. of Financial Institutions (DFI) — Division of Corporate & Consumer Services",
+    website:"https://www.wdfi.org/corporations/",
+    llc:{document:"Articles of Organization",fee:"$130 (online) / $170 (paper)",time:"5–7 business days",portal:"https://www.wdfi.org/corporations/forms/Corp67.htm",annual:"Annual report due by end of anniversary quarter; $25 fee.",notes:"Wisconsin business filings are handled by the DFI, not the Secretary of State."},
+    corp:{document:"Articles of Incorporation",fee:"$100 (online) / $115 (paper)",time:"5–7 business days",portal:"https://www.wdfi.org/corporations/",annual:"Annual report due by end of anniversary quarter; $25 fee.",notes:""}
+  },
+  {
+    id:"wyoming",name:"Wyoming",
+    agency:"Wyoming Secretary of State — Business Division",
+    website:"https://wyobiz.wyo.gov",
+    llc:{document:"Articles of Organization",fee:"$100 (online) / $102 (credit card online) / $100 (paper)",time:"Immediate for online filings",portal:"https://wyobiz.wyo.gov",annual:"Annual report due the 1st day of the anniversary month; $52 minimum fee (or $0.0002 per dollar of Wyoming-based assets, whichever is greater).",notes:"Wyoming enacted the first LLC statute in the U.S. in 1977 and remains a top formation choice for its strong charging order protection, low formation fees, no state income tax, and minimal reporting requirements. Wyoming also permits anonymous ownership through a lifetime proxy arrangement."},
+    corp:{document:"Articles of Incorporation",fee:"$100 (online) / $100 (paper)",time:"Immediate for online filings",portal:"https://wyobiz.wyo.gov",annual:"Annual report due the 1st day of the anniversary month; fee based on Wyoming-based assets (minimum $52).",notes:"Wyoming has no corporate income tax, no personal income tax, and no franchise tax, making it a very cost-effective state for incorporation."}
+  }
+];
+
+function llcSteps(s) {
+  const d = s.llc;
+  return [
+    {
+      title: "Search for name availability",
+      detail: `Visit the <a href="${s.website}" target="_blank" rel="noopener">${s.agency} website</a> and use the business entity search tool to confirm your desired LLC name is available. Your name must include "Limited Liability Company," "LLC," or "L.L.C." It must be distinguishable from all other entities currently registered in ${s.name}. Avoid words that imply a connection to government agencies or require special licensure (such as "Bank," "Insurance," or "University") unless you hold the appropriate authorization.`
+    },
+    {
+      title: "Appoint a registered agent",
+      detail: `Designate a registered agent with a physical street address in ${s.name} — P.O. boxes are not permitted. Your registered agent must be available during regular business hours (typically 9 a.m. to 5 p.m. on weekdays) to accept service of process, lawsuits, and official government correspondence on behalf of your LLC. You may serve as your own registered agent if you have a qualifying ${s.name} address, or you may engage a professional registered agent service (fees typically range $50–$300/year).`
+    },
+    {
+      title: `Prepare and file your ${d.document}`,
+      detail: `Complete and submit the <strong>${d.document}</strong> to the ${s.agency}. The form requires your LLC's name, principal office address, registered agent name and street address, management structure (member-managed vs. manager-managed), and the organizer's signature. File online through the <a href="${d.portal}" target="_blank" rel="noopener">filing portal</a> or by mail. The filing fee is <strong>${d.fee}</strong>. Processing time: <strong>${d.time}</strong>.`
+    },
+    {
+      title: "Draft an operating agreement",
+      detail: `${["maine","missouri","california","delaware","new-york","nebraska"].includes(s.id) ? `${s.name} law requires LLCs to maintain a written operating agreement.` : `Although not required by ${s.name} law,`} An operating agreement is strongly recommended for every LLC. It establishes member ownership percentages, voting rights, profit and loss distribution, management responsibilities, member admission and withdrawal procedures, and dissolution provisions. This document is internal — it is <em>not</em> filed with the state — but it provides critical legal clarity and is often required by banks when opening a business account.`
+    },
+    {
+      title: "Obtain a federal Employer Identification Number (EIN)",
+      detail: `Apply for an EIN at no cost on the <a href="https://www.irs.gov/businesses/small-businesses-self-employed/apply-for-an-employer-identification-number-ein-online" target="_blank" rel="noopener">IRS website (irs.gov/ein)</a>. The online application takes approximately 15 minutes and issues your EIN immediately upon completion. An EIN is required to open a business bank account, hire employees, file federal taxes, and establish vendor and contractor relationships. Single-member LLCs with no employees <em>may</em> use the owner's SSN in some contexts, but an EIN is still strongly recommended for privacy and banking purposes.`
+    },
+    {
+      title: "Open a dedicated business bank account",
+      detail: `Take your filed ${d.document} (stamped or confirmed by the ${s.agency}), your EIN confirmation letter (IRS Form CP-575 or SS-4), and a valid government-issued ID to a bank or credit union to open a dedicated business checking account. Keeping business and personal finances strictly separate is essential for preserving your LLC's liability protection. Commingling funds is one of the most common reasons courts pierce the corporate veil and hold members personally liable for business debts.`
+    },
+    {
+      title: "Obtain required business licenses and permits",
+      detail: `Research your specific license and permit obligations at the federal, state, and local levels. Check ${s.name}'s state licensing portal for industry-specific state requirements. Contact your city and county clerk's office for local business licenses, zoning clearances, and home occupation permits. Regulated industries — healthcare, food service, construction, childcare, financial services, real estate — typically require professional licenses or additional state registrations before you can legally operate.`
+    },
+    {
+      title: `Meet ongoing ${s.name} compliance obligations`,
+      detail: `${d.annual} Set calendar reminders well in advance of each filing deadline. Missed filings can result in late fees, loss of good standing, and ultimately administrative dissolution of your LLC. ${d.notes ? `<br><br><em>${d.notes}</em>` : ""}You may also need to file state income tax returns, sales tax returns, and employer tax reports depending on your business activities.`
+    }
+  ];
+}
+
+function corpSteps(s) {
+  const d = s.corp;
+  return [
+    {
+      title: "Choose and verify your corporate name",
+      detail: `Visit the <a href="${s.website}" target="_blank" rel="noopener">${s.agency} website</a> and search the business entity database to confirm your desired corporate name is available. Your name must include "Corporation," "Corp.," "Incorporated," "Inc.," or "Company" (or "Co." in some states), and must be distinguishable from all other entities on record in ${s.name}. Check for federal and state trademark conflicts separately at <a href="https://www.uspto.gov/trademarks/search" target="_blank" rel="noopener">USPTO</a> — name availability in the state database does not confer trademark rights.`
+    },
+    {
+      title: "Designate a registered agent",
+      detail: `Appoint a registered agent with a physical street address in ${s.name} (P.O. boxes are not acceptable). The registered agent must be available during standard business hours to receive service of process, government correspondence, and legal notices on behalf of the corporation. You may designate an individual officer or director with a ${s.name} address, or hire a professional registered agent service (typically $50–$300/year).`
+    },
+    {
+      title: `File your ${d.document}`,
+      detail: `Prepare and submit the <strong>${d.document}</strong> to the ${s.agency}. The form generally requires the corporation's name, purpose (most states accept a general business purpose statement), registered agent information, authorized shares (the number and class of shares the corporation is authorized to issue), and incorporator signature. File online at the <a href="${d.portal}" target="_blank" rel="noopener">filing portal</a> or by mail. The filing fee is <strong>${d.fee}</strong>. Processing time: <strong>${d.time}</strong>.`
+    },
+    {
+      title: "Draft corporate bylaws",
+      detail: `Bylaws are the internal governance document of your corporation — they establish how the corporation will be managed, including the powers and duties of the board of directors and officers, how board meetings and shareholder meetings are conducted, voting thresholds, officer titles and succession, and how the bylaws themselves can be amended. Bylaws are not filed with the state but must be adopted by the initial board of directors at the organizational meeting. Retain a copy with your permanent corporate records.`
+    },
+    {
+      title: "Hold the organizational meeting and appoint officers",
+      detail: `The incorporator (the person who signed the ${d.document}) typically takes the initial action to appoint the first board of directors, or the directors may be named in the ${d.document} itself. The initial board of directors then holds an organizational meeting (which can be conducted in writing via written consent in most states) to adopt the bylaws, elect officers (President/CEO, Secretary, Treasurer, and any others), authorize the issuance of stock, and open the corporate bank account. Document everything in the corporate minutes and keep them in your corporate records book.`
+    },
+    {
+      title: "Authorize and issue stock certificates",
+      detail: `Determine your initial capitalization: how many shares to issue to each founder and at what price. Common shares are typically issued to founders; if you plan to raise venture capital, keep your initial authorized share count and issued shares structured to allow for future stock option plans and investor rounds. Issue stock certificates or set up a digital cap table. Each share issuance must be documented and comply with applicable federal and state securities laws — most founder share issuances qualify for an exemption under Section 4(a)(2) of the Securities Act or Rule 701.`
+    },
+    {
+      title: "Obtain a federal Employer Identification Number (EIN)",
+      detail: `Apply for an EIN at <a href="https://www.irs.gov/businesses/small-businesses-self-employed/apply-for-an-employer-identification-number-ein-online" target="_blank" rel="noopener">irs.gov/ein</a> — it's free and takes about 15 minutes online. The EIN is issued immediately and is required to open a corporate bank account, hire employees, file federal tax returns, and issue payroll. Every corporation needs an EIN regardless of whether it has employees.`
+    },
+    {
+      title: "Elect S-Corp tax status (optional)",
+      detail: `If your corporation qualifies — fewer than 100 shareholders, only one class of stock, and all shareholders must be U.S. citizens or permanent residents — you may elect S-Corporation tax treatment by filing <a href="https://www.irs.gov/forms-pubs/about-form-2553" target="_blank" rel="noopener">IRS Form 2553</a> within 75 days of incorporation (or at the start of any subsequent tax year). S-Corps avoid double taxation by passing income and losses through to shareholders' personal tax returns. If you do not file Form 2553, your corporation is taxed as a C-Corporation by default.`
+    },
+    {
+      title: "Open a corporate bank account",
+      detail: `Bring your filed ${d.document}, EIN confirmation letter, a copy of the adopted bylaws, the corporate resolution authorizing the account, and government-issued ID for all authorized signatories to open a dedicated corporate checking account. Corporate finances must be kept strictly separate from personal finances. All business income should flow through the corporate account, and corporate expenses paid from it.`
+    },
+    {
+      title: "Obtain required licenses and permits",
+      detail: `Determine your federal, state, and local licensing requirements based on your industry and location. Regulated industries require professional licenses, permits, or additional registrations before operating. Check your city and county for local business licenses and zoning compliance. If you plan to sell goods, register with ${s.name}'s department of revenue for a sales tax permit.`
+    },
+    {
+      title: `Meet ongoing ${s.name} corporate compliance obligations`,
+      detail: `${d.annual} Hold annual shareholder meetings and maintain current corporate minutes — these are essential for maintaining your corporation's liability protection and good standing. ${d.notes ? `<br><br><em>${d.notes}</em>` : ""}Failure to maintain corporate formalities is the primary basis on which courts pierce the corporate veil in shareholder disputes.`
+    }
+  ];
+}
+
+function buildStateHTML(s) {
+  const llcS = llcSteps(s);
+  const corpS = corpSteps(s);
+
+  function stepsHTML(steps) {
+    return steps.map((st, i) =>
+      `<li class="step">
+        <span class="step-num">${String(i+1).padStart(2,'0')}</span>
+        <div class="step-body">
+          <div class="step-title">${st.title}</div>
+          <div class="step-detail">${st.detail}</div>
+        </div>
+      </li>`
+    ).join('');
+  }
+
+  function feeBarHTML(d) {
+    return `<div class="fee-bar">
+      <div class="fee-chip"><span class="label">Filing Fee</span><span class="value">${d.fee}</span></div>
+      <div class="fee-chip"><span class="label">Processing Time</span><span class="value">${d.time}</span></div>
+    </div>`;
+  }
+
+  function noticeHTML(d) {
+    return d.notes ? `<div class="notice"><strong>Note:</strong> ${d.notes}</div>` : '';
+  }
+
+  return `
+  <section class="state-section" id="${s.id}">
+    <div class="state-header">
+      <div>
+        <h2 class="state-name">${s.name}</h2>
+        <div class="state-agency">Filing Authority: <a href="${s.website}" target="_blank" rel="noopener">${s.agency}</a></div>
+      </div>
+    </div>
+
+    <div class="tabs" role="tablist">
+      <button class="tab-btn active" role="tab" onclick="switchTab(this,'${s.id}','llc')">LLC</button>
+      <button class="tab-btn" role="tab" onclick="switchTab(this,'${s.id}','corp')">Corporation</button>
+    </div>
+
+    <div class="entity-panel active" id="${s.id}-llc">
+      ${feeBarHTML(s.llc)}
+      ${noticeHTML(s.llc)}
+      <ul class="steps-list">${stepsHTML(llcS)}</ul>
+      <a class="portal-btn" href="${s.llc.portal}" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        File LLC Directly with ${s.agency.split('—')[0].trim().split('(')[0].trim()}
+      </a>
+    </div>
+
+    <div class="entity-panel" id="${s.id}-corp">
+      ${feeBarHTML(s.corp)}
+      ${noticeHTML(s.corp)}
+      <ul class="steps-list">${stepsHTML(corpS)}</ul>
+      <a class="portal-btn" href="${s.corp.portal}" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        File Corporation Directly with ${s.agency.split('—')[0].trim().split('(')[0].trim()}
+      </a>
+    </div>
+  </section>`;
+}
+
+function switchTab(btn, stateId, type) {
+  const section = document.getElementById(stateId);
+  section.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  section.querySelectorAll('.entity-panel').forEach(p => p.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById(`${stateId}-${type}`).classList.add('active');
+}
+
+// Build sidebar links
+const listEl = document.getElementById('stateList');
+const contentEl = document.getElementById('stateContent');
+
+states.forEach(s => {
+  const a = document.createElement('button');
+  a.className = 'state-link';
+  a.textContent = s.name;
+  a.onclick = () => {
+    document.getElementById(s.id)?.scrollIntoView({behavior:'smooth'});
+    document.querySelectorAll('.state-link').forEach(l => l.classList.remove('active'));
+    a.classList.add('active');
+  };
+  listEl.appendChild(a);
+  contentEl.innerHTML += buildStateHTML(s);
+});
+
+// Search filter
+document.getElementById('stateSearch').addEventListener('input', function() {
+  const q = this.value.toLowerCase().trim();
+  document.querySelectorAll('.state-link').forEach(link => {
+    link.classList.toggle('hidden', q && !link.textContent.toLowerCase().includes(q));
+  });
+});
+
+// Highlight active state on scroll
+const sections = document.querySelectorAll('.state-section');
+const links = document.querySelectorAll('.state-link');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const id = entry.target.id;
+      links.forEach((l, i) => l.classList.toggle('active', states[i].id === id));
+      // auto-scroll sidebar to active link
+      const active = [...links].find((l, i) => states[i].id === id);
+      if (active) active.scrollIntoView({block:'nearest'});
+    }
+  });
+}, {threshold: 0.15});
+sections.forEach(s => observer.observe(s));
+</script>
+
+</body>
+</html>
